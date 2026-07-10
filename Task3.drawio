@@ -1,0 +1,119 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="q1yd8_5dYsQ9VgAXVidh">
+    <mxGraphModel dx="2054" dy="1209" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="mobile-group" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;startSize=40;" value="Мобильное приложение (iOS / Android)" vertex="1">
+          <mxGeometry height="220" width="320" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="mobile-app" parent="mobile-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=14;" value="Мобильное приложение" vertex="1">
+          <mxGeometry height="80" width="180" x="70" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-group" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;startSize=40;" value="Бэкенд (Микросервисы)" vertex="1">
+          <mxGeometry height="620" width="860" x="500" as="geometry" />
+        </mxCell>
+        <mxCell id="api-gateway" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="API Gateway" vertex="1">
+          <mxGeometry height="70" width="160" x="30" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="user-service" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="User Service&#xa;(Реестр устройств)" vertex="1">
+          <mxGeometry height="80" width="160" x="400" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="order-service" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="Order Service" vertex="1">
+          <mxGeometry height="65" width="150" x="50" y="287.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cart-service" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="Cart Service" vertex="1">
+          <mxGeometry height="65" width="150" x="50" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="marketing" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="Marketing Service" vertex="1">
+          <mxGeometry height="65" width="150" x="50" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" value="Message Broker&#xa;(Apache Kafka)" vertex="1">
+          <mxGeometry height="80" width="170" x="400" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="notif-service" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=14;" value="Notification Service" vertex="1">
+          <mxGeometry height="90" width="190" x="590" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="job-scheduler" parent="backend-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="Job Scheduler" vertex="1">
+          <mxGeometry height="65" width="160" x="480" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="providers-group" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;startSize=40;" value="Провайдеры доставки" vertex="1">
+          <mxGeometry height="280" width="260" x="1470" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="JIVBrnReUx5AeG78G06V-1" edge="1" parent="providers-group" source="fcm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fcm" parent="providers-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="Firebase Cloud Messaging (FCM)" vertex="1">
+          <mxGeometry height="75" width="180" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="apns" parent="providers-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=13;" value="Apple Push Notification Service (APNs)" vertex="1">
+          <mxGeometry height="75" width="180" x="40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="mobile-app" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=12;" target="api-gateway" value="Регистрация токена">
+          <mxGeometry relative="1" x="-0.5493" y="20" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="api-gateway" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=12;" target="user-service" value="Сохранение токена">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="order-service" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=11;" target="kafka" value="OrderCanceled Event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="cart-service" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=11;" target="kafka" value="AbandonedCart / Promo Event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="kafka" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=12;" target="notif-service" value="Consume events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="notif-service" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=12;" target="user-service" value="Получить токены">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="notif-service" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=12;" target="fcm" value="Отправка PUSH">
+          <mxGeometry relative="1" x="-0.5447" y="15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1420" y="265" />
+              <mxPoint x="1420" y="228" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="notif-service" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=12;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="apns" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="265" />
+              <mxPoint x="1420" y="328" />
+              <mxPoint x="1470" y="328" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="apns" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;fontSize=12;" target="mobile-app" value="Доставка">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1790" y="298" />
+              <mxPoint x="1790" y="700" />
+              <mxPoint x="240" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="marketing" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;" target="kafka" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="523" />
+              <mxPoint x="800" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="job-scheduler" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;" target="kafka" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
